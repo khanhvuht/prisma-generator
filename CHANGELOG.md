@@ -411,7 +411,7 @@ output = "../src/generated/prisma"
 
 ### Fixed
 
-- Generated code imports using \ instead of / ([#10](https://github.com/vegardit/prisma-generator-nestjs-dto/issues/10))
+- Generated code imports using \ instead of / ([#10](https://github.com/vegardit/prisma-generator/issues/10))
 
 ## [1.4.0] - 2021-09-24
 
@@ -421,56 +421,56 @@ output = "../src/generated/prisma"
 
 - applies available minor and patch updates to dependencies
 
-[i2]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/2
-[i2-comment]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/2#issuecomment-1238855460
-[pr3]: https://github.com/Brakebein/prisma-generator-nestjs-dto/pull/3
-[i6]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/6
-[i8]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/8
-[i9]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/9
-[i10]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/10
-[pr11]: https://github.com/Brakebein/prisma-generator-nestjs-dto/pull/11
-[pr12]: https://github.com/Brakebein/prisma-generator-nestjs-dto/pull/12
-[i14]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/14
-[pr15]: https://github.com/Brakebein/prisma-generator-nestjs-dto/pull/15
-[pr16]: https://github.com/Brakebein/prisma-generator-nestjs-dto/pull/16
-[i17]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/17
-[i18]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/18
-[i20]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/20
-[i21]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/21
-[i22]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/22
-[i23]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/23
-[pr25]: https://github.com/Brakebein/prisma-generator-nestjs-dto/pull/25
-[pr29]: https://github.com/Brakebein/prisma-generator-nestjs-dto/pull/29
-[i31]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/31
-[pr27]: https://github.com/Brakebein/prisma-generator-nestjs-dto/pull/27
-[i28]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/28
-[i32]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/32
-[i34]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/34
-[pr36]: https://github.com/Brakebein/prisma-generator-nestjs-dto/pull/36
-[i37]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/37
-[i38]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/38
-[i39]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/39
-[i40]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/40
-[i42]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/42
-[pr43]: https://github.com/Brakebein/prisma-generator-nestjs-dto/pull/43
-[i44]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/44
-[i48]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/48
-[i49]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/49
-[i51]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/51
-[i52]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/52
-[pr53]: https://github.com/Brakebein/prisma-generator-nestjs-dto/pull/53
-[i54]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/54
-[i55]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/55
-[pr56]: https://github.com/Brakebein/prisma-generator-nestjs-dto/pull/56
-[i58]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/58
-[i63]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/63
-[i64]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/64
-[i65]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/65
-[i66]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/66
-[i67]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/67
-[i68]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/68
-[i69]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/69
-[i71]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/71
-[i72]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/72
-[i73]: https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/73
-[pr75]: https://github.com/Brakebein/prisma-generator-nestjs-dto/pull/75
+[i2]: https://github.com/khanhvuht/prisma-generator/issues/2
+[i2-comment]: https://github.com/khanhvuht/prisma-generator/issues/2#issuecomment-1238855460
+[pr3]: https://github.com/khanhvuht/prisma-generator/pull/3
+[i6]: https://github.com/khanhvuht/prisma-generator/issues/6
+[i8]: https://github.com/khanhvuht/prisma-generator/issues/8
+[i9]: https://github.com/khanhvuht/prisma-generator/issues/9
+[i10]: https://github.com/khanhvuht/prisma-generator/issues/10
+[pr11]: https://github.com/khanhvuht/prisma-generator/pull/11
+[pr12]: https://github.com/khanhvuht/prisma-generator/pull/12
+[i14]: https://github.com/khanhvuht/prisma-generator/issues/14
+[pr15]: https://github.com/khanhvuht/prisma-generator/pull/15
+[pr16]: https://github.com/khanhvuht/prisma-generator/pull/16
+[i17]: https://github.com/khanhvuht/prisma-generator/issues/17
+[i18]: https://github.com/khanhvuht/prisma-generator/issues/18
+[i20]: https://github.com/khanhvuht/prisma-generator/issues/20
+[i21]: https://github.com/khanhvuht/prisma-generator/issues/21
+[i22]: https://github.com/khanhvuht/prisma-generator/issues/22
+[i23]: https://github.com/khanhvuht/prisma-generator/issues/23
+[pr25]: https://github.com/khanhvuht/prisma-generator/pull/25
+[pr29]: https://github.com/khanhvuht/prisma-generator/pull/29
+[i31]: https://github.com/khanhvuht/prisma-generator/issues/31
+[pr27]: https://github.com/khanhvuht/prisma-generator/pull/27
+[i28]: https://github.com/khanhvuht/prisma-generator/issues/28
+[i32]: https://github.com/khanhvuht/prisma-generator/issues/32
+[i34]: https://github.com/khanhvuht/prisma-generator/issues/34
+[pr36]: https://github.com/khanhvuht/prisma-generator/pull/36
+[i37]: https://github.com/khanhvuht/prisma-generator/issues/37
+[i38]: https://github.com/khanhvuht/prisma-generator/issues/38
+[i39]: https://github.com/khanhvuht/prisma-generator/issues/39
+[i40]: https://github.com/khanhvuht/prisma-generator/issues/40
+[i42]: https://github.com/khanhvuht/prisma-generator/issues/42
+[pr43]: https://github.com/khanhvuht/prisma-generator/pull/43
+[i44]: https://github.com/khanhvuht/prisma-generator/issues/44
+[i48]: https://github.com/khanhvuht/prisma-generator/issues/48
+[i49]: https://github.com/khanhvuht/prisma-generator/issues/49
+[i51]: https://github.com/khanhvuht/prisma-generator/issues/51
+[i52]: https://github.com/khanhvuht/prisma-generator/issues/52
+[pr53]: https://github.com/khanhvuht/prisma-generator/pull/53
+[i54]: https://github.com/khanhvuht/prisma-generator/issues/54
+[i55]: https://github.com/khanhvuht/prisma-generator/issues/55
+[pr56]: https://github.com/khanhvuht/prisma-generator/pull/56
+[i58]: https://github.com/khanhvuht/prisma-generator/issues/58
+[i63]: https://github.com/khanhvuht/prisma-generator/issues/63
+[i64]: https://github.com/khanhvuht/prisma-generator/issues/64
+[i65]: https://github.com/khanhvuht/prisma-generator/issues/65
+[i66]: https://github.com/khanhvuht/prisma-generator/issues/66
+[i67]: https://github.com/khanhvuht/prisma-generator/issues/67
+[i68]: https://github.com/khanhvuht/prisma-generator/issues/68
+[i69]: https://github.com/khanhvuht/prisma-generator/issues/69
+[i71]: https://github.com/khanhvuht/prisma-generator/issues/71
+[i72]: https://github.com/khanhvuht/prisma-generator/issues/72
+[i73]: https://github.com/khanhvuht/prisma-generator/issues/73
+[pr75]: https://github.com/khanhvuht/prisma-generator/pull/75

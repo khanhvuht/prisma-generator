@@ -1,17 +1,16 @@
 {
-  "name": "@brakebein/prisma-generator-nestjs-dto",
+  "name": "@khanhvuht97/prisma-generator",
   "description": "Generates DTO and Entity classes from Prisma Schema for NestJS",
-  "version": "1.29.0",
+  "version": "1.0.0",
   "license": "Apache-2.0",
   "author": {
-    "name": "Benjamin Kroeger",
-    "email": "bk@vegardit.com",
-    "url": "https://vegardit.com/"
+    "name": "khanhvuht",
+    "email": "khanhvuht97@gmail.com"
   },
   "contributors": [
     {
-      "name": "Brakebein",
-      "url": "https://github.com/Brakebein"
+      "name": "khanhvuht",
+      "url": "https://github.com/khanhvuht"
     }
   ],
   "main": "dist/index.js",
@@ -41,10 +40,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Brakebein/prisma-generator-nestjs-dto"
+    "url": "git+https://github.com/khanhvuht/prisma-generator.git"
   },
   "bin": {
-    "prisma-generator-nestjs-dto": "dist/cli.js"
+    "prisma-generator": "dist/cli.js"
   },
   "engines": {
     "node": ">=14"

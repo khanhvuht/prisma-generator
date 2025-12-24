@@ -1,7 +1,7 @@
 # Prisma Generator NestJS DTO
 
-[![Release](https://badge.fury.io/js/%40brakebein%2Fprisma-generator-nestjs-dto.svg)](https://www.npmjs.com/package/@brakebein/prisma-generator-nestjs-dto)
-[![License](https://img.shields.io/github/license/Brakebein/prisma-generator-nestjs-dto.svg?label=license)](#license)
+[![Release](https://badge.fury.io/js/%40khanhvuht%2Fprisma-generator.svg)](https://www.npmjs.com/package/@khanhvuht/prisma-generator)
+[![License](https://img.shields.io/github/license/khanhvuht/prisma-generator.svg?label=license)](#license)
 
 1. [What is it?](#what-is-it)
 1. [Usage](#usage)
@@ -16,7 +16,7 @@ Generates `ConnectDTO`, `CreateDTO`, `UpdateDTO`, `DTO`, and `Entity` classes fo
 
 These classes can also be used with the built-in [ValidationPipe](https://docs.nestjs.com/techniques/validation#using-the-built-in-validationpipe) and [Serialization](https://docs.nestjs.com/techniques/serialization).
 
-This is a fork of [@vegardit/prisma-generator-nestjs-dto](https://github.com/vegardit/prisma-generator-nestjs-dto) and adds multiple features:
+This is a fork of [@vegardit/prisma-generator](https://github.com/vegardit/prisma-generator) and adds multiple features:
 
 * enhance fields with additional schema information, e.g., description, to generate a `@ApiProperty()` decorator (see [Schema Object annotations](#schema-object-annotations))
 * optionally add [validation decorators](#validation-decorators)
@@ -29,12 +29,12 @@ See [CHANGELOG](CHANGELOG.md) for all improvements and changes.
 ## Usage?
 
 ```sh
-npm install --save-dev @brakebein/prisma-generator-nestjs-dto
+npm install --save-dev @khanhvuht/prisma-generator
 ```
 
 ```prisma
 generator nestjsDto {
-  provider                        = "prisma-generator-nestjs-dto"
+  provider                        = "prisma-generator"
   output                          = "../src/generated/nestjs-dto"
   prismaClientImportPath          = ""
   outputToNestJsResourceStructure = "false"
@@ -66,7 +66,7 @@ All parameters are optional.
 | Parameter = default                                              | Description                                                                                                                                                                                                                     |
 |------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `output = "../src/generated/nestjs-dto"`                         | output path relative to your `schema.prisma` file                                                                                                                                                                               |
-| `prismaClientImportPath = ""`                                    | Override import path of Prisma client. Defaults to either `@prisma/client` or a relative path based on your generator client output config (see [#73](https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/73)).     |
+| `prismaClientImportPath = ""`                                    | Override import path of Prisma client. Defaults to either `@prisma/client` or a relative path based on your generator client output config (see [#73](https://github.com/khanhvuht/prisma-generator/issues/73)).     |
 | <code>outputToNestJsResourceStructure&nbsp;=&nbsp;"false"</code> | writes `dto`s and `entities` to subfolders aligned with [NestJS CRUD generator](https://docs.nestjs.com/recipes/crud-generator). Resource module name is derived from lower-cased model name in `schema.prisma`                 |
 | `flatResourceStructure = "false"`                                | If `outputToNestJsResourceStructure` is `true`, subfolders `dto`s and `entities` are created within the resource folder. Setting this to `true` will flatten the hierarchy.                                                     |
 | `exportRelationModifierClasses = "true"`                         | Should extra classes generated for relationship field operations on DTOs be exported?                                                                                                                                           |
@@ -84,8 +84,8 @@ All parameters are optional.
 | `definiteAssignmentAssertion = "false"`                          | Add a definite assignment assertion operator `!` to required fields, which is required if `strict` and/or `strictPropertyInitialization` is set `true` in your tsconfig.json's `compilerOptions`.                               |
 | `requiredResponseApiProperty = "true"`                           | If `false`, add `@ApiRequired({ required: false })` to response DTO properties. Otherwise, use `required` defaults always to `true` unless field is optional.                                                                   |
 | `prettier = "false"`                                             | Stylize output files with prettier.                                                                                                                                                                                             |
-| `wrapRelationsAsType = "false"`                                  | If `true`, import relations as types to solve circular reference issues with SWC (see [#39](https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/39#issuecomment-2374098494)).                                       |
-| `showDefaultValues = "false"`                                    | If `true`, makes fields with `@default` attribute visible by default, instead of using `@DtoCreateOptional` and `@DtoUpdateOptional` each time (see [#51](https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/51)). |
+| `wrapRelationsAsType = "false"`                                  | If `true`, import relations as types to solve circular reference issues with SWC (see [#39](https://github.com/khanhvuht/prisma-generator/issues/39#issuecomment-2374098494)).                                       |
+| `showDefaultValues = "false"`                                    | If `true`, makes fields with `@default` attribute visible by default, instead of using `@DtoCreateOptional` and `@DtoUpdateOptional` each time (see [#51](https://github.com/khanhvuht/prisma-generator/issues/51)). |
 
 ## Annotations
 
@@ -121,7 +121,7 @@ model Post {
 | `@DtoRelationCanUpdateOnUpdate`     | adds [update](https://www.prisma.io/docs/orm/prisma-client/queries/relation-queries#add-new-related-records-to-an-existing-record) option on a relation field in the generated `UpdateDTO` - useful when you want/need to update an existing related instance, only applicable to "-to-one" relations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `@DtoRelationCanDisconnectOnUpdate` | adds [disconnect](https://www.prisma.io/docs/concepts/components/prisma-client/relation-queries#disconnect-a-related-record) option on a relation field in the generated `UpdateDTO` - useful when you want/need to disconnect to an existing related instance                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `@DtoRelationIncludeId`             | include ID of a relation field that is otherwise omitted (use instead of `CanCreate`/`CanConnect` annotations, if you just want to pass the IDs)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `@DtoTypeFullUpdate`                | in the generated `UpdateDTO`, use the `CreateDTO` of the composite type to enforce a complete replacement the old values (see [#2](https://github.com/Brakebein/prisma-generator-nestjs-dto/issues/2#issuecomment-1238855460))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `@DtoTypeFullUpdate`                | in the generated `UpdateDTO`, use the `CreateDTO` of the composite type to enforce a complete replacement the old values (see [#2](https://github.com/khanhvuht/prisma-generator/issues/2#issuecomment-1238855460))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `@DtoOverrideType(...)`             | in all the generated entities, forces a provided type for this field. Especially useful if you need to cast Json fields at read/write. Note, you must provide at least one and may provide up to 3 arguments in the `(...)` with this annotation - the first is the name of the type to force for this field, the second and third can be used to add an `import` for that type at the top of the entity file. For example: <ul><li>`@DtoOverrideType(MyType)` will cast the field as `MyType` but add no import</li><li>`@DtoOverrideType(MyType, some-package)` will cast the field as `MyType` and add `import {MyType} from "some-package"`</li><li>`@DtoOverrideType(MyType, ../types, default)` will cast and add `import MyType from "../types"`</li><li>`@DtoOverrideType(MyTypeInterface, ../types, MyType)` will cast as `MyTypeInterface` and add `import {MyType as MyTypeInterface} from "../types"`</li></ul> |
 | `@DtoOverrideApiPropertyType(...)`  | same as `@DtoOverrideType` but for `@ApiProperty()` `type` property                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `@DtoCreateValidateIf(...)`         | adds `@ValidateIf(...)` decorator for field in `CreateDTO` (for [conditional validation](https://github.com/typestack/class-validator#conditional-validation) by class-validator)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -244,7 +244,7 @@ score?: number;
   
 ```prisma
 generator nestjsDto {
-  provider = "prisma-generator-nestjs-dto"
+  provider = "prisma-generator"
   output = "../src"
   outputToNestJsResourceStructure = "true"
 }
@@ -441,4 +441,4 @@ This is useful if your response is the plain entity without any (optional) relat
 
 ## License
 
-All files are released under the [Apache License 2.0](https://github.com/Brakebein/prisma-generator-nestjs-dto/blob/master/LICENSE).
+All files are released under the [Apache License 2.0](https://github.com/khanhvuht/prisma-generator/blob/master/LICENSE).
